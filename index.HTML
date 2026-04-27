@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гід по Лижному Спорядженню</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #e8f4fd;
+    --ice-mid: #b8dff7;
+    --sky: #2b9fde;
+    --sky-dark: #1670a8;
+    --alpine: #0d2b45;
+    --snow: #f7fafd;
+    --frost: #d0ecf7;
+    --accent: #f0a500;
+    --accent-light: #fde9b0;
+    --text: #0d2b45;
+    --text-muted: #5a7a96;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --section-alt: #f0f7fd;
+    --shadow: 0 2px 24px rgba(13,43,69,0.08);
+    --border: 1px solid #d0e8f7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    background: var(--snow);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--alpine) 0%, #143d63 50%, #1670a8 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='1.5' fill='white' opacity='0.12'/%3E%3Ccircle cx='20' cy='20' r='1' fill='white' opacity='0.08'/%3E%3Ccircle cx='80' cy='30' r='1' fill='white' opacity='0.1'/%3E%3Ccircle cx='10' cy='70' r='1.5' fill='white' opacity='0.07'/%3E%3Ccircle cx='70' cy='80' r='1' fill='white' opacity='0.09'/%3E%3C/svg%3E") repeat;
+    animation: snowfall 20s linear infinite;
+  }
+
+  @keyframes snowfall {
+    0% { background-position: 0 0; }
+    100% { background-position: 100px 200px; }
+  }
+
+  .hero-mountain {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 260px;
+    opacity: 0.18;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(240,165,0,0.2);
+    color: var(--accent);
+    border: 1px solid rgba(240,165,0,0.35);
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    color: var(--white);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 1.1s ease 0.2s both;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 1.2s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #1a1a1a;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-block;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-primary:hover { background: #ffb820; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,165,0,0.35); }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.55); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeDown 1.4s ease 0.5s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.25);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.6); }
+    50% { opacity: 0.6; transform: scaleY(1); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 0 2rem;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(13,43,69,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--alpine);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* TABS SECTION — SKI TYPES */
+  .tabs-section { background: var(--snow); }
+
+  .tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tab-btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: 1.5px solid var(--frost);
+    background: var(--white);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .tab-btn:hover { border-color: var(--sky); color: var(--sky); }
+
+  .tab-btn.active {
+    background: var(--alpine);
+    color: var(--white);
+    border-color: var(--alpine);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: panelIn 0.35s ease; }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ski-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    border: var(--border);
+  }
+
+  .ski-card-visual {
+    background: linear-gradient(135deg, var(--ice) 0%, var(--frost) 100%);
+    border-radius: 14px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+  }
+
+  .ski-card-type {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 0.5rem;
+  }
+
+  .ski-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--alpine);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .ski-card p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .spec-item {
+    background: var(--section-alt);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+
+  .spec-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .spec-val {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--alpine);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .badge-blue { background: var(--ice); color: var(--sky-dark); }
+  .badge-gold { background: var(--accent-light); color: #7a5200; }
+  .badge-green { background: #e6f5e9; color: #2d7a3a; }
+  .badge-red { background: #fde8e8; color: #c0392b; }
+
+  /* CALCULATOR */
+  .calc-section { background: var(--alpine); }
+
+  .calc-section .section-label { color: var(--accent); }
+  .calc-section .section-title { color: var(--white); }
+  .calc-section .section-desc { color: rgba(255,255,255,0.55); }
+
+  .calc-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .calc-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .form-label span {
+    float: right;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.18);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(240,165,0,0.4);
+    transition: transform 0.2s;
+  }
+
+  .slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .radio-option {
+    position: relative;
+  }
+
+  .radio-option input { position: absolute; opacity: 0; width: 0; }
+
+  .radio-option label {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.65);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .radio-option input:checked + label {
+    background: var(--accent);
+    color: #1a1a1a;
+    border-color: var(--accent);
+  }
+
+  .radio-option label:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  .calc-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #1a1a1a;
+    border: none;
+    padding: 15px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: 0.03em;
+    margin-top: 0.5rem;
+  }
+
+  .calc-btn:hover { background: #ffb820; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,165,0,0.3); }
+
+  .calc-result {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2rem;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .result-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.9rem;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .result-placeholder .big-icon { font-size: 3.5rem; }
+
+  .result-content { display: none; }
+  .result-content.visible { display: block; animation: panelIn 0.4s ease; }
+
+  .result-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-subtitle {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .result-rec {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .result-rec-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .result-rec-val {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.88);
+    font-weight: 600;
+  }
+
+  /* GEAR CARDS — POLES / GOGGLES / BOOTS */
+  .gear-section { background: var(--snow); }
+  .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .gear-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .gear-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(13,43,69,0.13); }
+
+  .gear-card-header {
+    padding: 1.75rem 1.75rem 1rem;
+    border-bottom: 1px solid var(--frost);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .gear-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--ice);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    flex-shrink: 0;
+  }
+
+  .gear-card-header h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--alpine);
+    letter-spacing: 0.03em;
+  }
+
+  .gear-card-header p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .gear-body { padding: 1.25rem 1.75rem 1.75rem; }
+
+  .gear-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--frost);
+    align-items: flex-start;
+  }
+
+  .gear-item:last-child { border-bottom: none; }
+
+  .gear-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .gear-dot.gold { background: var(--accent); }
+  .gear-dot.green { background: #3cb464; }
+  .gear-dot.red { background: #e05555; }
+
+  .gear-item-text strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--alpine);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .gear-item-text span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* FLEX TABLE — BOOTS */
+  .flex-section { background: var(--section-alt); }
+
+  .flex-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .flex-table th {
+    background: var(--alpine);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 1rem 1.25rem;
+    text-align: left;
+  }
+
+  .flex-table td {
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--frost);
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .flex-table tr:last-child td { border-bottom: none; }
+  .flex-table tr:hover td { background: var(--ice); }
+
+  .flex-bar-wrap { width: 100%; max-width: 180px; }
+
+  .flex-bar {
+    height: 8px;
+    border-radius: 8px;
+    background: var(--frost);
+    overflow: hidden;
+  }
+
+  .flex-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.8s ease;
+  }
+
+  .fill-green { background: #3cb464; }
+  .fill-blue { background: var(--sky); }
+  .fill-amber { background: var(--accent); }
+  .fill-red { background: #e05555; }
+
+  td.fw { font-weight: 700; color: var(--sky-dark); }
+
+  /* TIPS */
+  .tips-section { background: var(--white); }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tip-card {
+    background: var(--section-alt);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: var(--border);
+    transition: all 0.22s ease;
+  }
+
+  .tip-card:hover { background: var(--ice); border-color: var(--ice-mid); }
+
+  .tip-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+  .tip-card h4 {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--alpine);
+    margin-bottom: 0.5rem;
+  }
+
+  .tip-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* FOOTER */
+  footer {
+    background: var(--alpine);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: rgba(255,255,255,0.7); font-weight: 600; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .ski-card { grid-template-columns: 1fr; }
+    .ski-card-visual { height: 180px; font-size: 4rem; }
+    .calc-wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .spec-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">SKI<span>GUIDE</span></a>
+    <ul class="nav-links">
+      <li><a href="#skiTypes">Лижі</a></li>
+      <li><a href="#calculator">Калькулятор</a></li>
+      <li><a href="#gear">Спорядження</a></li>
+      <li><a href="#boots">Черевики</a></li>
+      <li><a href="#tips">Поради</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-mountain" viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 260L180 80L320 160L520 20L720 140L920 30L1100 120L1280 50L1440 110L1440 260Z" fill="white"/>
+  </svg>
+  <div class="hero-tag">Повний гід 2024</div>
+  <h1>Правильне<span>Спорядження</span></h1>
+  <p class="hero-sub">Обирайте лижі, палки, окуляри та черевики з урахуванням стилю катання, досвіду та параметрів тіла. Жодних компромісів на схилі.</p>
+  <div class="hero-cta">
+    <a href="#calculator" class="btn-primary">🎯 Підібрати спорядження</a>
+    <a href="#skiTypes" class="btn-ghost">Читати гід</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>гортайте</span>
+  </div>
+</section>
+
+<!-- SKI TYPES -->
+<section class="tabs-section" id="skiTypes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Вибір лиж</div>
+      <h2 class="section-title">Яким лижам довіряти схил</h2>
+      <p class="section-desc">Кожен тип катання вимагає особливої геометрії, жорсткості та ширини лижі. Оберіть свій стиль нижче.</p>
+    </div>
+    <div class="tabs-nav reveal">
+      <button class="tab-btn active" onclick="switchTab('groomed')">🏔 Підготовлені траси</button>
+      <button class="tab-btn" onclick="switchTab('allMtn')">🌍 All-Mountain</button>
+      <button class="tab-btn" onclick="switchTab('powder')">❄️ Цілина (Powder)</button>
+      <button class="tab-btn" onclick="switchTab('freestyle')">🤸 Фрістайл</button>
+      <button class="tab-btn" onclick="switchTab('race')">🏁 Гонки / Карвінг</button>
+    </div>
+
+    <div id="tab-groomed" class="tab-panel active">
+      <div class="ski-card">
+        <div>
+          <div class="ski-card-type">Трасові лижі</div>
+          <h3>Підготовлені траси</h3>
+          <p>Ідеальний вибір для початківців і тих, хто катається виключно на підготовлених схилах. Вузька талія забезпечує стабільність та легкий карвінг.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="spec-label">Ширина талії</div><div class="spec-val">68–80 мм</div></div>
+            <div class="spec-item"><div class="spec-label">Радіус карвінгу</div><div class="spec-val">12–16 м</div></div>
+            <div class="spec-item"><div class="spec-label">Довжина від росту</div><div class="spec-val">-10…-15 см</div></div>
+            <div class="spec-item"><div class="spec-label">Жорсткість</div><div class="spec-val">М'яка – середня</div></div>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-green">Початківці</span>
+            <span class="badge badge-blue">Середній рівень</span>
+            <span class="badge badge-gold">Тверде покриття</span>
+          </div>
+        </div>
+        <div class="ski-card-visual">🎿</div>
+      </div>
+    </div>
+
+    <div id="tab-allMtn" class="tab-panel">
+      <div class="ski-card">
+        <div>
+          <div class="ski-card-type">All-Mountain лижі</div>
+          <h3>Універсальне рішення</h3>
+          <p>Найпопулярніший тип — підходить для 90% лижників. Добре почуваються як на трасах, так і в неглибокій цілині. Оптимальний вибір для подорожей.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="spec-label">Ширина талії</div><div class="spec-val">80–100 мм</div></div>
+            <div class="spec-item"><div class="spec-label">Радіус карвінгу</div><div class="spec-val">14–20 м</div></div>
+            <div class="spec-item"><div class="spec-label">Довжина від росту</div><div class="spec-val">-8…-12 см</div></div>
+            <div class="spec-item"><div class="spec-label">Жорсткість</div><div class="spec-val">Середня</div></div>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-blue">Будь-який рівень</span>
+            <span class="badge badge-green">Траса + цілина</span>
+            <span class="badge badge-gold">Подорожі</span>
+          </div>
+        </div>
+        <div class="ski-card-visual">⛷️</div>
+      </div>
+    </div>
+
+    <div id="tab-powder" class="tab-panel">
+      <div class="ski-card">
+        <div>
+          <div class="ski-card-type">Powder / Фрірайд</div>
+          <h3>Цілина та свіжий сніг</h3>
+          <p>Широкі лижі з великим рокером для «плаву» на глибокому снігу. Погано почуваються на твердій трасі — потрібен досвід і фізична підготовка.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="spec-label">Ширина талії</div><div class="spec-val">100–135+ мм</div></div>
+            <div class="spec-item"><div class="spec-label">Рокер</div><div class="spec-val">Full / Rocker-Camber</div></div>
+            <div class="spec-item"><div class="spec-label">Довжина від росту</div><div class="spec-val">+5…+15 см</div></div>
+            <div class="spec-item"><div class="spec-label">Жорсткість</div><div class="spec-val">Середня – жорстка</div></div>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-red">Досвідчені</span>
+            <span class="badge badge-blue">Глибокий сніг</span>
+            <span class="badge badge-gold">Офпіст</span>
+          </div>
+        </div>
+        <div class="ski-card-visual">🏔️</div>
+      </div>
+    </div>
+
+    <div id="tab-freestyle" class="tab-panel">
+      <div class="ski-card">
+        <div>
+          <div class="ski-card-type">Фрістайл / Парк</div>
+          <h3>Сноупарк та трюки</h3>
+          <p>Симетричні «твін-тіп» лижі для катання вперед і назад. М'якіша флексія дозволяє легше приземлятися зі стрибків. Для рейлів, хафпайпу та кіккерів.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="spec-label">Ширина талії</div><div class="spec-val">85–100 мм</div></div>
+            <div class="spec-item"><div class="spec-label">Форма</div><div class="spec-val">Twin-tip</div></div>
+            <div class="spec-item"><div class="spec-label">Довжина від росту</div><div class="spec-val">-15…-20 см</div></div>
+            <div class="spec-item"><div class="spec-label">Жорсткість</div><div class="spec-val">М'яка – середня</div></div>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-blue">Парк</span>
+            <span class="badge badge-gold">Трюки</span>
+            <span class="badge badge-green">Середній+</span>
+          </div>
+        </div>
+        <div class="ski-card-visual">🤸</div>
+      </div>
+    </div>
+
+    <div id="tab-race" class="tab-panel">
+      <div class="ski-card">
+        <div>
+          <div class="ski-card-type">Race / Карвінг</div>
+          <h3>Максимальна швидкість</h3>
+          <p>Жорсткі, вузькі, з дуже малим радіусом. Вимагають ідеальної техніки та фізичної сили. Не підходять для початківців — карають за помилки.</p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="spec-label">Ширина талії</div><div class="spec-val">60–70 мм</div></div>
+            <div class="spec-item"><div class="spec-label">Радіус карвінгу</div><div class="spec-val">8–13 м</div></div>
+            <div class="spec-item"><div class="spec-label">Довжина від росту</div><div class="spec-val">0…+5 см</div></div>
+            <div class="spec-item"><div class="spec-label">Жорсткість</div><div class="spec-val">Жорстка – дуже жорстка</div></div>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-red">Тільки експерти</span>
+            <span class="badge badge-gold">Висока швидкість</span>
+            <span class="badge badge-blue">Тверді траси</span>
+          </div>
+        </div>
+        <div class="ski-card-visual">🏁</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-section" id="calculator">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Підбір спорядження</div>
+      <h2 class="section-title" style="color:white;">Персональний калькулятор</h2>
+      <p class="section-desc">Вкажіть свої параметри — і отримайте конкретні рекомендації по всьому спорядженню.</p>
+    </div>
+    <div class="calc-wrap reveal">
+      <div class="calc-form">
+        <div class="form-group">
+          <label class="form-label">Зріст <span id="heightVal">175 см</span></label>
+          <input type="range" class="slider" id="heightSlider" min="140" max="210" value="175" step="1" oninput="updateCalc()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Вага <span id="weightVal">75 кг</span></label>
+          <input type="range" class="slider" id="weightSlider" min="40" max="140" value="75" step="1" oninput="updateCalc()">
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="margin-bottom:0.75rem;">Рівень катання</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="level" id="lvl-beg" value="beginner" checked onchange="updateCalc()">
+              <label for="lvl-beg">Початківець</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="lvl-int" value="intermediate" onchange="updateCalc()">
+              <label for="lvl-int">Середній</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="lvl-adv" value="advanced" onchange="updateCalc()">
+              <label for="lvl-adv">Досвідчений</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="lvl-exp" value="expert" onchange="updateCalc()">
+              <label for="lvl-exp">Експерт</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="margin-bottom:0.75rem;">Стиль катання</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="style" id="st-gr" value="groomed" checked onchange="updateCalc()">
+              <label for="st-gr">Траси</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="style" id="st-am" value="allMtn" onchange="updateCalc()">
+              <label for="st-am">All-Mountain</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="style" id="st-pw" value="powder" onchange="updateCalc()">
+              <label for="st-pw">Цілина</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="style" id="st-fs" value="freestyle" onchange="updateCalc()">
+              <label for="st-fs">Парк</label>
+            </div>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="showResult()">Отримати рекомендації →</button>
+      </div>
+
+      <div class="calc-result">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <div class="big-icon">🎿</div>
+          <span>Заповніть форму та натисніть кнопку, щоб отримати персональні рекомендації</span>
+        </div>
+        <div class="result-content" id="resultContent">
+          <div class="result-title" id="resTitle">Ваш підбір</div>
+          <div class="result-subtitle" id="resSubtitle"></div>
+          <div id="resItems"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEAR: POLES & GOGGLES -->
+<section class="gear-section" id="gear">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Аксесуари</div>
+      <h2 class="section-title">Палки та окуляри</h2>
+      <p class="section-desc">Правильно підібрані аксесуари так само важливі, як і лижі — вони впливають на безпеку та комфорт.</p>
+    </div>
+    <div class="gear-grid reveal">
+
+      <div class="gear-card">
+        <div class="gear-card-header">
+          <div class="gear-icon">🎣</div>
+          <div>
+            <h3>Лижні палки</h3>
+            <p>Підбір за зростом і стилем</p>
+          </div>
+        </div>
+        <div class="gear-body">
+          <div class="gear-item">
+            <div class="gear-dot green"></div>
+            <div class="gear-item-text">
+              <strong>Формула розрахунку довжини</strong>
+              <span>Зріст (см) × 0.68 — для трас і universal катання. Для фрірайду — на 5 см коротше, для парку — на 5–8 см коротше.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot"></div>
+            <div class="gear-item-text">
+              <strong>Алюмінієві палки</strong>
+              <span>Найбільш поширені. Міцні та доступні за ціною. Підходять для більшості лижників. Вага: 240–320 г/пара.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot gold"></div>
+            <div class="gear-item-text">
+              <strong>Карбонові палки</strong>
+              <span>Легші на 30–40% за алюміній. Ідеальні для гонок та досвідчених фрірайдерів. Менш стійкі до ударів.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot red"></div>
+            <div class="gear-item-text">
+              <strong>Телескопічні (фрірайд/ски-тур)</strong>
+              <span>Регулюються під різний рельєф. Незамінні при підйомах і на глибокому снігу. Важчі за фіксовані.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot"></div>
+            <div class="gear-item-text">
+              <strong>Баскети (кільця)</strong>
+              <span>Маленькі — для підготовлених трас. Великі powder-баскети — для цілини та м'якого снігу.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gear-card">
+        <div class="gear-card-header">
+          <div class="gear-icon">🥽</div>
+          <div>
+            <h3>Маска / Окуляри</h3>
+            <p>Захист зору на схилі</p>
+          </div>
+        </div>
+        <div class="gear-body">
+          <div class="gear-item">
+            <div class="gear-dot green"></div>
+            <div class="gear-item-text">
+              <strong>Жовті / Amber лінзи (VLT 50–80%)</strong>
+              <span>Для похмурої погоди та снігопаду. Контрастують нерівності схилу. Ідеальні для початківців у будь-яку погоду.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot"></div>
+            <div class="gear-item-text">
+              <strong>Темні / Сірі лінзи (VLT 10–20%)</strong>
+              <span>Яскраве сонце та висока відбивність снігу. Для безхмарних сонячних днів у горах.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot gold"></div>
+            <div class="gear-item-text">
+              <strong>Рожеві / Rose лінзи (VLT 30–50%)</strong>
+              <span>Універсальний варіант для мінливої погоди. Хороше поглинання блакитного спектру.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot red"></div>
+            <div class="gear-item-text">
+              <strong>Photochromic / змінні лінзи</strong>
+              <span>Автоматично адаптуються до освітлення. Найдорожчий варіант, але найбільш зручний для всіх умов.</span>
+            </div>
+          </div>
+          <div class="gear-item">
+            <div class="gear-dot"></div>
+            <div class="gear-item-text">
+              <strong>OTG (Over The Glasses)</strong>
+              <span>Спеціальні маски для тих, хто носить окуляри. Ширший корпус із спеціальними пазами для дужок.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOTS FLEX TABLE -->
+<section class="flex-section" id="boots">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Лижні черевики</div>
+      <h2 class="section-title">Жорсткість (Flex) черевиків</h2>
+      <p class="section-desc">Flex Index — найважливіший параметр при виборі черевика. Визначається вагою, рівнем катання та стилем.</p>
+    </div>
+    <div class="reveal" style="overflow-x:auto;">
+      <table class="flex-table">
+        <thead>
+          <tr>
+            <th>Flex індекс</th>
+            <th>Категорія</th>
+            <th>Вага лижника</th>
+            <th>Рівень катання</th>
+            <th>Жорсткість</th>
+            <th>Стиль</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fw">50–70</td>
+            <td><span class="badge badge-green">М'який</span></td>
+            <td>до 65 кг</td>
+            <td>Початківець</td>
+            <td>
+              <div class="flex-bar-wrap">
+                <div class="flex-bar"><div class="flex-fill fill-green" style="width:25%"></div></div>
+              </div>
+            </td>
+            <td>Траси, навчання</td>
+          </tr>
+          <tr>
+            <td class="fw">70–90</td>
+            <td><span class="badge badge-blue">М'який+</span></td>
+            <td>55–75 кг</td>
+            <td>Початківець / Середній</td>
+            <td>
+              <div class="flex-bar-wrap">
+                <div class="flex-bar"><div class="flex-fill fill-green" style="width:40%"></div></div>
+              </div>
+            </td>
+            <td>Траси, парк (початок)</td>
+          </tr>
+          <tr>
+            <td class="fw">90–110</td>
+            <td><span class="badge badge-blue">Середній</span></td>
+            <td>65–85 кг</td>
+            <td>Середній / Досвідчений</td>
+            <td>
+              <div class="flex-bar-wrap">
+                <div class="flex-bar"><div class="flex-fill fill-blue" style="width:58%"></div></div>
+              </div>
+            </td>
+            <td>All-Mountain, карвінг</td>
+          </tr>
+          <tr>
+            <td class="fw">110–130</td>
+            <td><span class="badge badge-gold">Жорсткий</span></td>
+            <td>75–95 кг</td>
+            <td>Досвідчений</td>
+            <td>
+              <div class="flex-bar-wrap">
+                <div class="flex-bar"><div class="flex-fill fill-amber" style="width:73%"></div></div>
+              </div>
+            </td>
+            <td>Фрірайд, швидке катання</td>
+          </tr>
+          <tr>
+            <td class="fw">130–150</td>
+            <td><span class="badge badge-red">Дуже жорсткий</span></td>
+            <td>85–105 кг</td>
+            <td>Експерт</td>
+            <td>
+              <div class="flex-bar-wrap">
+                <div class="flex-bar"><div class="flex-fill fill-red" style="width:87%"></div></div>
+              </div>
+            </td>
+            <td>Гонки, агресивне катання</td>
+          </tr>
+          <tr>
+            <td class="fw">150+</td>
+            <td><span class="badge badge-red">Race</span></td>
+            <td>90+ кг / висока сила</td>
+            <td>Спортсмени</td>
+            <td>
+              <div class="flex-bar-wrap">
+                <div class="flex-bar"><div class="flex-fill fill-red" style="width:100%"></div></div>
+              </div>
+            </td>
+            <td>Тільки змагання</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reveal" style="margin-top:2rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:1rem;">
+      <div class="tip-card">
+        <div class="tip-icon">👟</div>
+        <h4>Підбір по стопі</h4>
+        <p>Обов'язково міряйте черевики з лижними шкарпетками. Пальці мають злегка торкатися носка — потім черевик розноситься.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <h4>Час примірки</h4>
+        <p>Міряйте черевики ввечері — стопа набрякає протягом дня. Проведіть у них 10–15 хвилин, щоб оцінити реальний комфорт.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔧</div>
+        <h4>Кастомні устілки</h4>
+        <p>Індивідуальні термоформовані устілки або вкладки значно підвищують точність управління і зменшують стомлюваність.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section" id="tips">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Корисні поради</div>
+      <h2 class="section-title">Пам'ятайте завжди</h2>
+      <p class="section-desc">Кілька важливих правил, які зекономлять гроші та убережуть від травм.</p>
+    </div>
+    <div class="tips-grid reveal">
+      <div class="tip-card">
+        <div class="tip-icon">🏪</div>
+        <h4>Купуйте в кінці сезону</h4>
+        <p>Найкращий час купити якісне спорядження — березень–квітень. Знижки досягають 40–60% на актуальні моделі попереднього року.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔰</div>
+        <h4>Для початківців — прокат</h4>
+        <p>Не купуйте власне спорядження на перший сезон. Орендуйте, щоб зрозуміти, що саме вам підходить по стилю катання.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⚖️</div>
+        <h4>Вага впливає на флекс</h4>
+        <p>Легший лижник на жорсткій лижі не зможе її «завантажити» — лижа буде погано карвити. Важчий на м'якій — лижа буде «мотлятися».</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <h4>Шолом — завжди</h4>
+        <p>Сучасний лижний шолом практично не відчувається на голові, але рятує від серйозних травм. Не існує «досвіду», при якому він зайвий.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔍</div>
+        <h4>Перевіряйте кріплення</h4>
+        <p>DIN (сила спрацювання кріплення) має бути правильно налаштована залежно від ваги, зросту та рівня катання. Робіть це в магазині.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧊</div>
+        <h4>Догляд після сезону</h4>
+        <p>Змастіть кромки та підошву лиж воском перед зберіганням на літо. Це збереже лижу і заощадить на сервісі наступного сезону.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:0.5rem;"><strong>SkiGuide Ukraine</strong> — Повний гід з вибору лижного спорядження</p>
+  <p>Матеріал підготовлено для інформаційних цілей. Завжди консультуйтесь з фахівцями у магазині.</p>
+</footer>
+
+<script>
+// NAV scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// TABS
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// SLIDER UPDATES
+const heightSlider = document.getElementById('heightSlider');
+const weightSlider = document.getElementById('weightSlider');
+heightSlider.addEventListener('input', () => {
+  document.getElementById('heightVal').textContent = heightSlider.value + ' см';
+});
+weightSlider.addEventListener('input', () => {
+  document.getElementById('weightVal').textContent = weightSlider.value + ' кг';
+});
+
+function updateCalc() {
+  document.getElementById('heightVal').textContent = heightSlider.value + ' см';
+  document.getElementById('weightVal').textContent = weightSlider.value + ' кг';
+}
+
+// CALCULATOR LOGIC
+function showResult() {
+  const height = parseInt(heightSlider.value);
+  const weight = parseInt(weightSlider.value);
+  const level = document.querySelector('input[name="level"]:checked').value;
+  const style = document.querySelector('input[name="style"]:checked').value;
+
+  // SKI LENGTH
+  const offsetMap = {
+    groomed: { beginner: -15, intermediate: -12, advanced: -10, expert: -8 },
+    allMtn: { beginner: -12, intermediate: -10, advanced: -8, expert: -5 },
+    powder: { beginner: -5, intermediate: 0, advanced: 5, expert: 10 },
+    freestyle: { beginner: -20, intermediate: -15, advanced: -15, expert: -12 }
+  };
+  const offset = offsetMap[style][level];
+  const skiLen = height + offset;
+  const skiRange = (skiLen - 3) + '–' + (skiLen + 3) + ' см';
+
+  // SKI WIDTH
+  const widthMap = {
+    groomed: '68–80 мм (вузькі)',
+    allMtn: '80–100 мм (середні)',
+    powder: '100–135+ мм (широкі)',
+    freestyle: '85–100 мм (середні)'
+  };
+
+  // POLE LENGTH
+  const poleFactor = style === 'powder' ? 0.65 : style === 'freestyle' ? 0.63 : 0.68;
+  const poleLen = Math.round(height * poleFactor);
+  const poleRange = (poleLen - 2) + '–' + (poleLen + 2) + ' см';
+
+  // FLEX
+  let flex;
+  const wi = weight;
+  if (level === 'beginner') {
+    flex = wi < 60 ? '50–70' : wi < 80 ? '60–80' : '70–90';
+  } else if (level === 'intermediate') {
+    flex = wi < 65 ? '70–90' : wi < 85 ? '80–100' : '90–110';
+  } else if (level === 'advanced') {
+    flex = wi < 70 ? '90–110' : wi < 90 ? '100–120' : '110–130';
+  } else {
+    flex = wi < 80 ? '110–130' : wi < 100 ? '120–140' : '130–150+';
+  }
+
+  // GOGGLES
+  const gogMap = {
+    beginner: 'Жовті / Amber — універсальні для будь-якої погоди',
+    intermediate: 'Rose або Amber — хороший баланс у мінливу погоду',
+    advanced: 'Photochromic або набір з 2 лінз під умови',
+    expert: 'Photochromic або специфічні для ваших умов'
+  };
+
+  // Style labels
+  const styleNames = { groomed: 'Підготовлені траси', allMtn: 'All-Mountain', powder: 'Цілина/Фрірайд', freestyle: 'Парк/Фрістайл' };
+  const levelNames = { beginner: 'Початківець', intermediate: 'Середній рівень', advanced: 'Досвідчений', expert: 'Експерт' };
+
+  document.getElementById('resTitle').textContent = levelNames[level];
+  document.getElementById('resSubtitle').textContent = styleNames[style] + ' · ' + height + 'см / ' + weight + 'кг';
+
+  const items = [
+    { label: '🎿 Довжина лиж', val: skiRange },
+    { label: '📐 Ширина талії', val: widthMap[style] },
+    { label: '🎣 Довжина палок', val: poleRange },
+    { label: '👟 Flex черевиків', val: flex },
+    { label: '🥽 Рекомендовані лінзи', val: gogMap[level] }
+  ];
+
+  const container = document.getElementById('resItems');
+  container.innerHTML = items.map(i => `
+    <div class="result-rec">
+      <div class="result-rec-label">${i.label}</div>
+      <div class="result-rec-val">${i.val}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('resultPlaceholder').style.display = 'none';
+  document.getElementById('resultContent').classList.add('visible');
+}
+
+// REVEAL ANIMATION
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in-view'), i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
